@@ -1,0 +1,52 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "functions": [
+                        {
+                            "function": "minecraft:set_components",
+                            "components": {
+                                "minecraft:potion_contents": {
+                                    "custom_color": 65518,
+                                    "custom_name": "recall"
+                                },
+                                "minecraft:rarity": "uncommon",
+                                "minecraft:tooltip_display": {
+                                    "hidden_components": [
+                                        "minecraft:potion_contents"
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "translate": "tpotions.effect.recall",
+                                    "fallback": "Potion of Recall",
+                                    "type": "translatable",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "translate": "tpotions.lore.recall",
+                                        "fallback": "Teleport Home",
+                                        "type": "translatable",
+                                        "color": "blue",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "tpotion": "recall"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            },
+                            "conditions": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "functions": []
+}

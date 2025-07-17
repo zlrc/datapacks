@@ -1,0 +1,58 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "functions": [
+                        {
+                            "function": "minecraft:set_components",
+                            "components": {
+                                "minecraft:potion_contents": {
+                                    "custom_color": 14311884,
+                                    "custom_name": "rebirth"
+                                },
+                                "minecraft:rarity": "rare",
+                                "minecraft:tooltip_display": {
+                                    "hidden_components": [
+                                        "minecraft:potion_contents"
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "translate": "tpotions.effect.rebirth",
+                                    "fallback": "Potion of Rebirth",
+                                    "type": "translatable",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "translate": "tpotions.lore.rebirth.effect",
+                                        "fallback": "Soft Restart",
+                                        "type": "translatable",
+                                        "color": "red",
+                                        "italic": false
+                                    },
+                                    {
+                                        "translate": "tpotions.lore.rebirth.whenDrank",
+                                        "fallback": "Who knows where you'll end up...",
+                                        "color": "gray",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "tpotion": "rebirth"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            },
+                            "conditions": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "functions": []
+}

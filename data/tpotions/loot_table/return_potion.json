@@ -1,0 +1,76 @@
+{
+    "type": "minecraft:chest",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "minecraft:potion",
+                    "functions": [
+                        {
+                            "function": "minecraft:set_components",
+                            "components": {
+                                "minecraft:potion_contents": {
+                                    "custom_color": 9331162,
+                                    "custom_name": "return"
+                                },
+                                "minecraft:rarity": "uncommon",
+                                "minecraft:tooltip_display": {
+                                    "hidden_components": [
+                                        "minecraft:potion_contents"
+                                    ]
+                                },
+                                "minecraft:custom_name": {
+                                    "translate": "tpotions.effect.return",
+                                    "fallback": "Potion of Return",
+                                    "type": "translatable",
+                                    "italic": false
+                                },
+                                "minecraft:lore": [
+                                    {
+                                        "translate": "tpotions.lore.return",
+                                        "fallback": "%s %s",
+                                        "with": [
+                                            {
+                                                "translate": "tpotions.lore.recall",
+                                                "fallback": "Teleport Home"
+                                            },
+                                            {
+                                                "translate": "potion.potency.1"
+                                            }
+                                        ],
+                                        "type": "translatable",
+                                        "color": "blue",
+                                        "italic": false
+                                    },
+                                    {
+                                        "text": ""
+                                    },
+                                    {
+                                        "translate": "potion.whenDrank",
+                                        "fallback": "When Applied:",
+                                        "color": "dark_purple",
+                                        "italic": false
+                                    },
+                                    {
+                                        "translate": "tpotions.lore.return.whenDrank",
+                                        "fallback": "Summons Return Portal",
+                                        "color": "blue",
+                                        "italic": false
+                                    }
+                                ],
+                                "minecraft:custom_data": {
+                                    "tpotion": "return"
+                                },
+                                "minecraft:enchantment_glint_override": true
+                            },
+                            "conditions": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "functions": []
+}
