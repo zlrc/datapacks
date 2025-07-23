@@ -1,1 +1,9 @@
-_dist/
+# Python
+__pycache__/
+.venv/
+
+# Beet
+.beet_cache/
+
+# Misc.
+dist/
