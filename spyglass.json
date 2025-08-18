@@ -1,0 +1,10 @@
+{
+    "env": {
+        "mcmetaSummaryOverrides": {
+            "commands": {
+                "path": "./spyglass.cmds.json",
+                "replace": false
+            }
+        }
+    }
+}

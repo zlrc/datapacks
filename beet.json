@@ -16,6 +16,7 @@
         "plugins.output"
     ],
     "pipeline": [
+        "plugins.test.strip_tests",
         "plugins.mcmeta"
     ],
 
