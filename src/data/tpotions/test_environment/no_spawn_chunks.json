@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:all_of",
+    "definitions": [
+        {
+            "type": "minecraft:function",
+            "setup": "tpotions:test/setup",
+            "teardown": "tpotions:test/teardown"
+        },
+        {
+            "type": "minecraft:game_rules",
+            "bool_rules": [],
+            "int_rules": [
+                {
+                    "rule": "spawnChunkRadius",
+                    "value": 0
+                }
+            ]
+        }
+    ]
+}

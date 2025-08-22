@@ -1,0 +1,5 @@
+{
+    "type": "minecraft:function",
+    "setup": "tpotions:test/setup",
+    "teardown": "tpotions:test/teardown"
+}
