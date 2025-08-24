@@ -22,7 +22,7 @@ execute as @e[distance=..12,nbt={Sitting:0b}] if data entity @s Owner unless dat
 tag @s add tpotions_recall_effect
 function tpotions:play_effects
 $tp @s ~ ~ ~ $(angle) 0
-$execute if data storage tpotions:tmp {tp_success:1} store success storage tpotions:tmp tp_success int 1 in $(dimension) run spreadplayers $(x) $(z) 0 1 under $(y) true @s
+$execute if data storage tpotions:tmp {tp_success:1} store success storage tpotions:tmp tp_success int 1 in $(dimension) run spreadplayers $(x) $(z) 0 2 under $(y) true @s
 tag @s add tpotions_recall_effect
 execute if data storage tpotions:tmp {tp_success:1} run tp @e[tag=tpotions_follower] @s
 execute if data storage tpotions:tmp {tp_success:1} run schedule function tpotions:play_effects 1t replace
