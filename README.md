@@ -7,3 +7,16 @@ A Minecraft data pack that adds new potions that teleport the player to spawn af
 * How to Install
     * Uninstalling
 * Contributing
+
+## Contributing
+
+### Generating Release Builds
+```sh
+beet build
+```
+
+### Generating Test Builds
+
+```sh
+beet -p beet-test.json build
+```
