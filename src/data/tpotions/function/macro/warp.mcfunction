@@ -34,7 +34,7 @@ data remove storage tpotions:tmp current_is_forceloaded
 
 # If teleporting to their spawn failed, send player to the world spawn instead.
 execute if data storage tpotions:tmp {tp_success:1} run return 1
-tellraw @s "You have no home bed or charged respawn anchor, or it was obstructed"
+tellraw @s {"translate":block.minecraft.spawn.not_valid}
 tag @s add tpotions_warp_to_spawn
 execute as @e[distance=..12,nbt={Sitting:0b}] if data entity @s Owner unless data entity @s leash[0] run tag @s add tpotions_warp_to_spawn
 schedule function tpotions:warp_to_spawn 1t replace
