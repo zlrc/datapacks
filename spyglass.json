@@ -1,5 +1,8 @@
 {
     "env": {
+        "exclude": [
+            "tests/snapshots/**"
+        ],
         "mcmetaSummaryOverrides": {
             "commands": {
                 "path": "./spyglass.cmds.json",

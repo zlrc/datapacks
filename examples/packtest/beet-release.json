@@ -1,0 +1,6 @@
+{
+    "extend": "beet.json",
+    "pipeline": [
+        "plugins.test.strip_tests"
+    ]
+}

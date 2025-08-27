@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 71,
+    "description": [
+      "Metadata Example",
+      "\n",
+      {
+        "text": "Placeholder description",
+        "color": "#AAAAAA"
+      }
+    ]
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "pack_format": 71,
+    "description": [
+      "Packtest Example",
+      "\n",
+      {
+        "text": "",
+        "color": "#AAAAAA"
+      }
+    ]
+  },
+  "version": "0.1.0"
+}

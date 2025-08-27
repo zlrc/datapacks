@@ -1,0 +1,13 @@
+{
+    "id": "metadata",
+    "name": "Metadata Example",
+    "description": "Placeholder description",
+    "version": "0.1.0",
+    "directory": "../../",
+    
+    "data_pack": {
+        "pack_format": 71
+    },
+
+    "pipeline": ["plugins.mcmeta"]
+}

@@ -4,6 +4,7 @@ from typing import ClassVar
 
 class TestFile(TextFile):
     """Class representing a test function"""
+    __test__ = False # tells pytest to ignore this class
     scope: ClassVar[NamespaceFileScope] = ("test",)
     extension: ClassVar[str] = ".mcfunction"
 

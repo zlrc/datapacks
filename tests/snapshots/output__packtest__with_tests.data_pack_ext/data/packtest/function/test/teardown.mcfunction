@@ -1,0 +1,1 @@
+say "Environment has been torn down."

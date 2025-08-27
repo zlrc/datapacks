@@ -1,0 +1,5 @@
+{
+    "type": "minecraft:function",
+    "setup": "packtest:test/setup",
+    "teardown": "packtest:test/teardown"
+}

@@ -1,0 +1,6 @@
+{
+    "extend": "beet.json",
+    "require": [
+        "plugins.test.include_tests"
+    ]
+}

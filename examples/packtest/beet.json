@@ -1,0 +1,18 @@
+{
+    "id": "packtest",
+    "name": "Packtest Example",
+    "description": "",
+    "version": "0.1.0",
+    "data_pack": {
+        "pack_format": 71,
+        "load": ["."]
+    },
+
+    "pipeline": [
+        "plugins.mcmeta"
+    ],
+    
+    "meta": {
+        "mcversion": "1.21.5"
+    }
+}
