@@ -2,7 +2,7 @@
     "id": "tpotions",
     "name": "Teleport Potions",
     "description": "A new way to return home",
-    "version": "0.1.0",
+    "version": "0.1.1",
 
     "data_pack": {
         "pack_format": 71,
