@@ -1,27 +1,13 @@
 {
-    "id": "tpotions",
-    "name": "Teleport Potions",
-    "description": "A new way to return home",
-    "version": "0.1.1",
-
-    "data_pack": {
-        "pack_format": 71,
-        "zipped": true,
-        "load": ["src"]
-    },
-
-    "output": "dist",
+    "extend": "beet-meta.json",
 
     "require": [
         "plugins.output",
         "plugins.override"
     ],
+    
     "pipeline": [
         "plugins.test.strip_tests",
         "plugins.mcmeta"
-    ],
-
-    "meta": {
-        "mcversion": "1.21.5"
-    }
+    ]
 }
