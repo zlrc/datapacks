@@ -2,6 +2,7 @@ from beet import Context
 from pathlib import Path
 from util import get_minecraft_version
 
+DEFAULT_OUT_DIR = Path("dist")
 
 def beet_default(ctx : Context):
     """
@@ -10,7 +11,7 @@ def beet_default(ctx : Context):
     This plugin should wrap all other plugins (via require) at the beginning of the pipeline.
     """
     mcversion : str = get_minecraft_version(ctx)
-    out_dir : Path = ctx.output_directory
+    out_dir : Path = ctx.output_directory if ctx.output_directory else DEFAULT_OUT_DIR
     yield # wait until all dependant pipelines finish (the exit phase)
     
     ctx.data.save(
@@ -26,7 +27,7 @@ def test(ctx : Context):
     See: :func:`beet_default`
     """
     mcversion : str = get_minecraft_version(ctx)
-    out_dir : Path = ctx.output_directory
+    out_dir : Path = ctx.output_directory if ctx.output_directory else DEFAULT_OUT_DIR
     yield # wait until all dependant pipelines finish (the exit phase)
     
     ctx.data.save(
