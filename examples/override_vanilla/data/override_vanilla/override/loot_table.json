@@ -1,0 +1,102 @@
+{
+    "loot_table/blocks/*dirt*": {
+        "rules": [
+            {
+                "type": "replace",
+                "target": "random_sequence",
+                "source": {
+                    "value": "minecraft:blocks/gold_block"
+                }
+            },
+            {
+                "type": "merge",
+                "target": "functions",
+                "source": {
+                    "value": [
+                        {
+                            "function": "minecraft:set_count",
+                            "count": 5
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "minecraft:loot_table/blocks/dirt": {
+        "rules": [
+            {
+                "type": "append",
+                "target": "pools[0].entries",
+                "source": {
+                    "value": {
+                        "type": "minecraft:item",
+                        "name": "minecraft:bedrock",
+                        "weight": 2
+                    }
+                }
+            },
+            {
+                "type": "prepend",
+                "target": "pools[0].entries",
+                "source": {
+                    "value": {
+                        "type": "minecraft:item",
+                        "name": "minecraft:gravel"
+                    }
+                }
+            },
+            {
+                "type": "insert",
+                "target": "pools[0].entries",
+                "index": 1,
+                "source": {
+                    "value": {
+                        "type": "minecraft:item",
+                        "name": "minecraft:stone"
+                    }
+                }
+            },
+            {
+                "type": "merge",
+                "target": "pools[0]",
+                "source": {
+                    "value": {
+                        "conditions": [
+                            {
+                                "condition": "minecraft:random_chance",
+                                "chance": {
+                                    "type": "minecraft:uniform",
+                                    "min": 0,
+                                    "max": 0
+                                }
+                            }
+                        ],
+                        "bonus_rolls": 2,
+                        "functions": [
+                            {
+                                "function": "minecraft:apply_bonus",
+                                "enchantment": "minecraft:blast_protection",
+                                "formula": "minecraft:ore_drops"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "type": "replace",
+                "target": "pools[0].conditions[0]",
+                "source": {
+                    "value": {
+                        "condition": "minecraft:weather_check",
+                        "raining": true,
+                        "thundering": false
+                    }
+                }
+            },
+            {
+                "type": "remove",
+                "target": "random_sequence"
+            }
+        ]
+    }
+}

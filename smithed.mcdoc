@@ -1,0 +1,108 @@
+dispatch minecraft:resource[smithed] to struct Override {
+    [#[match_regex="^((data|assets)\\/)?([a-z][a-z0-9_\\-.]*)?:?[a-z0-9_\\-.]+\\/[a-z0-9_\\-.*\\/]+$"] string]: SmithedEntry
+}
+
+struct SmithedEntry {
+    /// **Should not be *manually* defined** since this is automatically set.
+    id?: string,
+
+    /// The version of the __smithed__ data model. 
+    /// This is automatically specifed to the latest version. 
+    /// You only need to specify this if you need your pack to load an older version of these models.
+    version?: int,
+    
+    /// If true, the json file defining this will **override** other pack's json files with the same namespace. 
+    /// This should **only** be used for Smithed bundles as it defines destructive behavior 
+    /// (completely skipping the merging process).
+    override?: boolean,
+    
+    /// A list of rules that define the custom merging behavior.
+    rules: [MergeRule],
+
+    /// Specifies the ordering of when this file's merging rules should activate compared to other packs being welded.
+    priority?: MergePriority
+}
+
+// Rule
+struct MergeRule {
+    type: MergeRuleType,
+
+    /// A specifed path to a field within the targeted json file.
+    target: string,
+    
+    /// List of conditions that must pass before this rule can be applied.
+    conditions?: [MergeCondition],
+    
+    /// Specifies the ordering of when this rule should activate.
+    priority?: MergePriority,
+
+    ...smithed:merge_rule[[type]],
+}
+
+enum(string) MergeRuleType {
+    Append = "append",
+    Prepend = "prepend",
+    Insert = "insert",
+    Merge = "merge",
+    Replace = "replace",
+    Remove = "remove"
+}
+
+dispatch smithed:merge_rule[append,prepend,merge,replace] to struct RequireSource {
+    /// Specifies the data to append/prepend to the target.
+    source: MergeSource
+}
+
+dispatch smithed:merge_rule[insert] to struct {
+    /// The index of the target path.
+    index: int,
+    ...RequireSource
+}
+
+// Source
+struct MergeSource {
+    type?: ("reference" | "value"),
+    ...smithed:merge_source[[type]]
+}
+
+dispatch smithed:merge_source[reference] to struct {
+    /// A specifed path to a field within the current json file. 
+    /// The data at this path will be used as the source for rule application.
+    path: string
+} 
+
+dispatch smithed:merge_source[value,%none] to struct {
+    /// The data that will be used as the source for rule application.
+    value: any
+}
+
+// Priority
+struct MergePriority {
+    /// The stage in which the rule should activate.
+    stage?: ( "early" | "standard" | "late" ),
+
+    /// A set of pack id(s). The rules from these packs should be applied **before** the current rule(s).
+    before?: ( string | [string] ),
+    
+    /// A set of pack id(s). The rules from these packs should be applied **after** the current rule(s).
+    after?: ( string | [string] )
+}
+
+// Condition
+struct MergeCondition {
+    /// The type of condition to apply.
+    /// `pack_check`: Require that another pack exist before this rule can activate.
+    /// `inverted`: An inverted condition (i.e. a logical "not" operation)
+    type: ( "pack_check" | "inverted" ),
+    ...smithed:merge_condition[[type]]
+}
+
+dispatch smithed:merge_condition[pack_check] to struct {
+    /// A pack id that should exist before this rule can activate.
+    id: string
+}
+
+dispatch smithed:merge_condition[inverted] to struct {
+    /// A condition that should be inverted.
+    condition: MergeCondition
+}

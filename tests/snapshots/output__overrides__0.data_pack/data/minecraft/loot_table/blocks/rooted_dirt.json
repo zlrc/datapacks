@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rooted_dirt"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:blocks/gold_block",
+  "functions": [
+    {
+      "function": "minecraft:set_count",
+      "count": 5
+    }
+  ],
+  "__smithed__": {
+    "rules": [
+      {
+        "type": "replace",
+        "target": "random_sequence",
+        "source": {
+          "value": "minecraft:blocks/gold_block"
+        }
+      },
+      {
+        "type": "merge",
+        "target": "functions",
+        "source": {
+          "value": [
+            {
+              "function": "minecraft:set_count",
+              "count": 5
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

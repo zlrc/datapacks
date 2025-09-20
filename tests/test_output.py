@@ -23,6 +23,11 @@ def test_metadata(snapshot: SnapshotFixture):
         assert snapshot("data_pack") == ctx.data
 
 
+def test_overrides(snapshot: SnapshotFixture):
+    with run_beet(directory="examples/override_vanilla") as ctx:
+        assert snapshot("data_pack") == ctx.data
+
+
 def test_packtest(snapshot: SnapshotFixture):
     pack_dir : str = "examples/packtest"
     with run_beet(directory=pack_dir, config=f"{pack_dir}/beet-release.json") as ctx:
