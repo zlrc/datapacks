@@ -13,7 +13,8 @@
     "output": "dist",
 
     "require": [
-        "plugins.output"
+        "plugins.output",
+        "plugins.override"
     ],
     "pipeline": [
         "plugins.test.strip_tests",

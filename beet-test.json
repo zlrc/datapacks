@@ -14,6 +14,7 @@
 
     "require": [
         "plugins.output.test",
+        "plugins.override",
         "plugins.test.include_tests"
     ],
     "pipeline": [

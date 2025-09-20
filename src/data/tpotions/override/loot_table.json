@@ -1,0 +1,32 @@
+{
+    "minecraft:loot_table/chests/trial_chambers/reward_rare": {
+        "rules": [
+            {
+                "type": "prepend",
+                "target": "pools[0].entries",
+                "source": {
+                    "value": {
+                        "type": "minecraft:loot_table",
+                        "value": "tpotions:recall_potion",
+                        "weight": 8
+                    }
+                }
+            }
+        ]
+    },
+    "minecraft:loot_table/chests/trial_chambers/reward_ominous_common": {
+        "rules": [
+            {
+                "type": "prepend",
+                "target": "pools[0].entries",
+                "source": {
+                    "value": {
+                        "type": "minecraft:loot_table",
+                        "value": "tpotions:recall_potion",
+                        "weight": 2
+                    }
+                }
+            }
+        ]
+    }
+}
