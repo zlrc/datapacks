@@ -6,6 +6,10 @@
 
     "data_pack": {
         "pack_format": 71,
+        "supported_formats": {
+            "min_inclusive": 71,
+            "max_inclusive": 81
+        },
         "zipped": true,
         "load": ["src"]
     },
