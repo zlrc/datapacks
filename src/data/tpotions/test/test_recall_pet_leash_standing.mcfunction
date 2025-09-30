@@ -29,7 +29,7 @@ give @s minecraft:lead 1
 execute at @s run dummy @s use entity @n[type=minecraft:cat]
 execute at @s run dummy @s use block ~ ~ ~1
 execute at @s run assert data entity @n[type=minecraft:cat] leash[0]
-execute at @s run assert not entity @n[type=minecraft:cat,nbt={Sitting:true}]
+execute at @s run assert data entity @n[type=minecraft:cat] {Sitting:false}
 await delay 5s
 
 # Drink the potion
