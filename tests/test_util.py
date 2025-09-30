@@ -5,8 +5,8 @@ import util
 
 
 def test_get_minecraft_version():
-    with run_beet() as ctx:
-        assert util.get_minecraft_version(ctx) == "1.21.5"
+    with run_beet({}) as ctx:
+        assert util.get_minecraft_version(ctx) == "1.21"
     with run_beet({"meta":{"mcversion":"1.20.1"}}) as ctx:
         assert util.get_minecraft_version(ctx) == "1.20.1"
 
