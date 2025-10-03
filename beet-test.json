@@ -4,8 +4,8 @@
 
     "require": [
         "plugins.output.test",
-        "plugins.override",
-        "plugins.test.include_tests"
+        "plugins.test.include_tests",
+        "plugins.override.load_override_files"
     ],
     
     "pipeline": [

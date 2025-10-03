@@ -13,5 +13,9 @@
         "load": ["."]
     },
 
+    "pipeline": [
+        "plugins.override"
+    ],
+
     "meta": {}
 }
