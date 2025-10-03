@@ -116,8 +116,14 @@ class OverrideFile(JsonFileBase[Override]):
     model = Override # tells beet to parse this file using the Override data model
 
 
-def beet_default(ctx: Context):
+def load_override_files(ctx: Context):
     ctx.data.extend_namespace += [OverrideFile]
+    yield
+    ctx.data[OverrideFile].clear()
+
+
+def beet_default(ctx: Context):
+    ctx.require(load_override_files)
     yield
 
     logger.info("Searching for overrides...")
@@ -225,4 +231,3 @@ def process_overrides(ctx: Context, data: DataPack, overlay: bool = False):
     logger.info(f"Finished applying {num_overrides} override definition{plural(num_overrides)} " + \
                 f"to generate {num_new_files} file{plural(num_overrides)}")
     
-    data[OverrideFile].clear()
