@@ -10,13 +10,8 @@
             "min_inclusive": 71,
             "max_inclusive": 81
         },
-        "zipped": true,
-        "load": ["src"]
+        "load": ["."]
     },
 
-    "output": "dist",
-
-    "meta": {
-        "mcversion": "1.21.5"
-    }
+    "meta": {}
 }

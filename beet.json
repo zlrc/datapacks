@@ -1,5 +1,6 @@
 {
-    "extend": "beet-meta.json",
+    "broadcast": "packs/*",
+    "extend": ["../../beet-common.json", "beet.json"],
 
     "require": [
         "plugins.output",
@@ -9,5 +10,11 @@
     "pipeline": [
         "plugins.test.strip_tests",
         "plugins.mcmeta"
-    ]
+    ],
+
+    "meta": {
+        "autosave": {
+            "link": false
+        }
+    }
 }
