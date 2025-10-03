@@ -16,6 +16,7 @@ def include_tests(ctx: Context):
 
 def strip_tests(ctx: Context):
     """Excludes test structures, predicates, functions, and environments from the final build"""
+    yield
     match_query = ("*:test_*", "*:test/*")
     for structure in ctx.data.structures.match(*match_query):
         del ctx.data.structures[structure]
