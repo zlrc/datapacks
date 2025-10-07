@@ -1,7 +1,10 @@
 """Helper Functions"""
+import logging
 from beet import Context
 from re import fullmatch
-from typing import Any, Literal
+from typing import Any, Literal, NamedTuple, Optional
+
+logger = logging.getLogger(__name__)
 
 class ResourceLocation:
     """Representation of a path for a specific resource"""
@@ -90,6 +93,99 @@ class dotdict(dict):
             _traverse(self, v, k)
 
 
-def get_minecraft_version(ctx : Context) -> str:
-    """Returns a pack's supported Minecraft version(s) as a string"""
-    return ctx.meta["mcversion"] if "mcversion" in ctx.meta else ctx.minecraft_version
+class MinecraftVersion(NamedTuple):
+    major: int
+    minor: int
+    def __str__(self):
+        return f"1.{self.major}{'.' + str(self.minor) if self.minor > 0 else ''}"
+
+V = MinecraftVersion
+
+DATA_FORMATS = {
+    (48,0): [V(21,0), V(21,1)],
+    (57,0): [V(21,2), V(21,3)],
+    (61,0): [V(21,4)],
+    (71,0): [V(21,5)],
+    (80,0): [V(21,6)],
+    (81,0): [V(21,7), V(21,8)],
+    (88,0): [V(21,9)]
+}
+
+
+def get_minecraft_version(
+        ctx: Context, 
+        as_range: bool = False, 
+        overlay_name: Optional[str] = None
+        ) -> str:
+    """
+    Returns a pack's supported Minecraft version(s) as a string.
+    If `as_range` is False, the function will only return the minimum supported version.
+    """
+    if overlay_name:
+        supported_formats = ctx.data.overlays[overlay_name].supported_formats
+    else:
+        supported_formats = ctx.data.supported_formats or ctx.data.pack_format
+    
+    logger.debug(f"Pack Format: {supported_formats}")
+    
+    if not supported_formats:
+        return ctx.minecraft_version
+    
+    # Type check
+    min_format: tuple[int, int]
+    max_format: tuple[int, int]
+    match supported_formats:
+        case int():
+            min_format = (supported_formats, 0)
+            max_format = (supported_formats, 0)
+        case list():
+            min_format = (supported_formats[0], 0)
+            max_format = (supported_formats[-1], 0)
+        case _:
+            min_format = (supported_formats['min_inclusive'], 0)
+            max_format = (supported_formats['max_inclusive'], 0)
+
+    # Query the formats registry
+    mc_min: Optional[MinecraftVersion] = None
+    mc_max: Optional[MinecraftVersion] = None
+    if min_format in DATA_FORMATS:
+        mc_min = DATA_FORMATS[min_format][0]
+    if max_format in DATA_FORMATS:
+        mc_max = DATA_FORMATS[max_format][-1]
+
+    # If not in the registry, round up to the nearest version
+    def compare(prev: tuple, format: tuple, curr: tuple) -> tuple | None:
+        if prev < format < curr:
+            return curr
+        if format < prev:
+            return prev
+        return None
+
+    prev: Optional[tuple[int, int]] = None
+    for pack_format in DATA_FORMATS.keys():
+        if mc_min and mc_max:
+            break
+        if not prev:
+            prev = pack_format
+        if not mc_min and (result := compare(prev, min_format, pack_format)):
+            mc_min = DATA_FORMATS[result][0]
+            logger.warning(f"Pack format '{min_format}' has been rounded up to '{result}', as it could not be recognized.")
+        if not mc_max and (result := compare(prev, max_format, pack_format)):
+            mc_max = DATA_FORMATS[result][-1]
+            logger.warning(f"Pack format '{max_format}' has been rounded up to '{result}', as it could not be recognized.")
+        prev = pack_format
+        
+    # Throw an error if the minimum supported version could not be determined or approximated
+    if not mc_min:
+        raise ValueError(f"Pack has invalid minimum version: '{min_format}'")
+    
+    # Return standalone version if either as_range is false, or the min and max formats are identical
+    if (not as_range) or (mc_min == mc_max):
+        return str(mc_min)
+    
+    # If the maximum format exceeds past the maximum in the registry, the range becomes "min+"
+    if not mc_max:
+        return f"{mc_min}+"
+    
+    # Otherwise, we can just return a range if the runtime made it this far
+    return f"{mc_min}-{mc_max}"
