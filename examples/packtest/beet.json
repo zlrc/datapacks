@@ -10,9 +10,5 @@
 
     "pipeline": [
         "plugins.mcmeta"
-    ],
-    
-    "meta": {
-        "mcversion": "1.21.5"
-    }
+    ]
 }
