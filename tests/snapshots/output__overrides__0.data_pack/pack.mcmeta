@@ -10,5 +10,16 @@
       }
     ]
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "overlays": {
+    "entries": [
+      {
+        "formats": {
+          "min_inclusive": 80,
+          "max_inclusive": 999
+        },
+        "directory": "overlay_80"
+      }
+    ]
+  }
 }

@@ -6,7 +6,16 @@
     
     "data_pack": {
         "pack_format": 71,
-        "load": ["."]
+        "load": ["."],
+        "overlays": [
+            {
+                "directory": "overlay_80",
+                "formats": {
+                    "min_inclusive": 80,
+                    "max_inclusive": 999
+                }
+            }
+        ]
     },
 
     "require": ["plugins.override"],
