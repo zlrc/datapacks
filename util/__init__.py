@@ -1,6 +1,7 @@
 """Helper Functions"""
 import logging
 from beet import Context
+from beet.core.utils import SupportedFormats
 from re import fullmatch
 from typing import Any, Literal, NamedTuple, Optional
 
@@ -112,6 +113,26 @@ DATA_FORMATS = {
 }
 
 
+def get_supported_formats_range(supported_formats: SupportedFormats) -> tuple[tuple[int,int], tuple[int,int]]:
+    """
+    Parses a pack's supported formats and returns the minimum and maximum versions as a tuple in the form:  
+    (min_major, min_minor), (max_major, max_minor)
+    """
+    min_format: tuple[int, int]
+    max_format: tuple[int, int]
+    match supported_formats: # figure out which data type supported_formats is
+        case int():
+            min_format = (supported_formats, 0)
+            max_format = (supported_formats, 0)
+        case list():
+            min_format = (supported_formats[0], 0)
+            max_format = (supported_formats[-1], 0)
+        case _: # FormatsRangeDict
+            min_format = (supported_formats['min_inclusive'], 0)
+            max_format = (supported_formats['max_inclusive'], 0)
+    return min_format, max_format
+
+
 def get_minecraft_version(
         ctx: Context, 
         as_range: bool = False, 
@@ -131,19 +152,8 @@ def get_minecraft_version(
     if not supported_formats:
         return ctx.minecraft_version
     
-    # Type check
-    min_format: tuple[int, int]
-    max_format: tuple[int, int]
-    match supported_formats:
-        case int():
-            min_format = (supported_formats, 0)
-            max_format = (supported_formats, 0)
-        case list():
-            min_format = (supported_formats[0], 0)
-            max_format = (supported_formats[-1], 0)
-        case _:
-            min_format = (supported_formats['min_inclusive'], 0)
-            max_format = (supported_formats['max_inclusive'], 0)
+    # Parse the min and max format versions
+    min_format, max_format = get_supported_formats_range(supported_formats)
 
     # Query the formats registry
     mc_min: Optional[MinecraftVersion] = None
