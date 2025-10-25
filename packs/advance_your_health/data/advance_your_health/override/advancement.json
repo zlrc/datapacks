@@ -1,0 +1,57 @@
+{
+    "minecraft:advancement/adventure/*": {
+        "rules": [
+            {
+                "type": "replace",
+                "target": "rewards.function",
+                "source": {
+                    "value": "advance_your_health:increment_score"
+                }
+            }
+        ]
+    },
+    "minecraft:advancement/end/*": {
+        "rules": [
+            {
+                "type": "replace",
+                "target": "rewards.function",
+                "source": {
+                    "value": "advance_your_health:increment_score"
+                }
+            }
+        ]
+    },
+    "minecraft:advancement/husbandry/*": {
+        "rules": [
+            {
+                "type": "replace",
+                "target": "rewards.function",
+                "source": {
+                    "value": "advance_your_health:increment_score"
+                }
+            }
+        ]
+    },
+    "minecraft:advancement/nether/*": {
+        "rules": [
+            {
+                "type": "replace",
+                "target": "rewards.function",
+                "source": {
+                    "value": "advance_your_health:increment_score"
+                }
+            }
+        ]
+    },
+    "minecraft:advancement/story/*": {
+        "rules": [
+            {
+                "type": "replace",
+                "target": "rewards.function",
+                "source": {
+                    "value": "advance_your_health:increment_score"
+                }
+            }
+        ]
+    }
+}

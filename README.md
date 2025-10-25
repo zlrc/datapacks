@@ -1,4 +1,5 @@
 ## Packs in this Repository
+- [Advance Your Health!](./packs/advance_your_health)
 - [Teleport Potions](./packs/tpotions)
 
 ## Contributing

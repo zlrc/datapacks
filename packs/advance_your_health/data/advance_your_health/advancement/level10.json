@@ -1,0 +1,24 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:enchanted_golden_apple",
+            "count": 1
+        },
+        "title": "Advancement Hunter",
+        "description": "Complete 90 advancements",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "advance_your_health:level9",
+    "criteria": {
+        "impossible": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "rewards": {
+        "function": "advance_your_health:play_effect"
+    },
+    "sends_telemetry_event": false
+}

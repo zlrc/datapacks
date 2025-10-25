@@ -1,0 +1,55 @@
+{
+    "id": "advance_your_health",
+    "name": "Advance Your Health!",
+    "description": "Advancement rewards",
+    "version": "0.1.1",
+
+    "extend": "../../beet-common.json",
+
+    "data_pack": {
+        "pack_format": 48,
+        "supported_formats": {
+            "min_inclusive": 48,
+            "max_inclusive": 81
+        },
+        "load": ["."],
+        "overlays": [
+            {
+                "formats": {
+                    "min_inclusive": 57,
+                    "max_inclusive": 81
+                },
+                "directory": "overlay_57"
+            },
+            {
+                "formats": {
+                    "min_inclusive": 61,
+                    "max_inclusive": 81
+                },
+                "directory": "overlay_61"
+            },
+            {
+                "formats": {
+                    "min_inclusive": 71,
+                    "max_inclusive": 81
+                },
+                "directory": "overlay_71"
+            },
+            {
+                "formats": {
+                    "min_inclusive": 80,
+                    "max_inclusive": 81
+                },
+                "directory": "overlay_80"
+            }
+        ]
+    },
+
+    "require": [
+        "propagate_overrides"
+    ],
+
+    "meta": {
+        "minify": true
+    }
+}

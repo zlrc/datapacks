@@ -1,6 +1,9 @@
 {
     "env": {
         "exclude": [
+            "packs/advance_your_health/data/**",
+            "packs/advance_your_health/overlay_57/**",
+            "packs/advance_your_health/overlay_71/**",
             "tests/snapshots/**"
         ],
         "mcmetaSummaryOverrides": {

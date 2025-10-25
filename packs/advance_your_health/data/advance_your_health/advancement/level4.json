@@ -1,0 +1,24 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:apple",
+            "count": 1
+        },
+        "title": "Juicy Developments",
+        "description": "Complete 20 advancements",
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "advance_your_health:level3",
+    "criteria": {
+        "impossible": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "rewards": {
+        "function": "advance_your_health:play_effect"
+    },
+    "sends_telemetry_event": false
+}

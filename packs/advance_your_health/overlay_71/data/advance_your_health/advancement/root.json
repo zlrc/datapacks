@@ -1,0 +1,19 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:experience_bottle",
+            "count": 1
+        },
+        "title": "Progress",
+        "description": "An overview of your journey\n§2(Advance Your Health!)",
+        "background": "minecraft:block/moss_block",
+        "show_toast": false,
+        "announce_to_chat": false
+    },
+    "criteria": {
+        "impossible": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "sends_telemetry_event": false
+}
