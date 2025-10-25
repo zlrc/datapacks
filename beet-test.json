@@ -1,20 +1,17 @@
 {
     "broadcast": "packs/*",
-    "extend": ["../../beet-common.json", "beet.json"],
+    "extend": "beet.json",
 
-    "require": [
-        "plugins.output.test",
-        "plugins.test.include_tests",
-        "plugins.override.load_override_files"
-    ],
+    "require": [],
     
-    "pipeline": [
-        "plugins.mcmeta"
-    ],
+    "pipeline": [],
 
     "meta": {
         "autosave": {
             "link": true
+        },
+        "output": {
+            "dev": true
         }
     }
 }

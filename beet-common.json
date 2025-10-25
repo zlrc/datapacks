@@ -1,9 +1,18 @@
 {   
-    "output": "../../dist",   
+    "output": "dist",   
     
     "data_pack": {
         "zipped": true
     },
+
+    "require": [
+        "plugins.output",
+        "plugins.override.load_override_files"
+    ],
+
+    "pipeline": [
+        "plugins.mcmeta"
+    ],
 
     "meta": {}
 }

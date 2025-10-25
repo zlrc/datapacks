@@ -4,6 +4,8 @@
     "description": "A new way to return home",
     "version": "0.1.1",
 
+    "extend": "../../beet-common.json",
+
     "data_pack": {
         "pack_format": 71,
         "supported_formats": {
@@ -13,7 +15,7 @@
         "load": ["."]
     },
 
-    "pipeline": [
+    "require": [
         "plugins.override"
     ],
 
