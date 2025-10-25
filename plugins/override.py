@@ -222,6 +222,7 @@ def create_override(resource: JsonFile, override: SmithedEntry) -> JsonFile:
 
 def process_overrides(ctx: Context, data: DataPack, overlay: bool = False, memo = OverrideMemo()):
     mcversion = get_minecraft_version(ctx, False, data.overlay_name)
+    mcversion = mcversion if mcversion != "1.21" else "1.21.1" # HACK: workaround for beet issue #476
     vanilla = ctx.inject(Vanilla)
     vanilla.minecraft_version = mcversion
 
