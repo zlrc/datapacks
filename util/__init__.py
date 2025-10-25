@@ -147,9 +147,8 @@ def get_minecraft_version(
     else:
         supported_formats = ctx.data.supported_formats or ctx.data.pack_format
     
-    logger.debug(f"Pack Format: {supported_formats}")
-    
     if not supported_formats:
+        logger.warning(f"No supported formats were specified, assuming version is {ctx.minecraft_version}")
         return ctx.minecraft_version
     
     # Parse the min and max format versions

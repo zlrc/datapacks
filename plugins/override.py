@@ -228,6 +228,8 @@ def process_overrides(ctx: Context, data: DataPack, overlay: bool = False, memo 
     modified_files = set()
     num_overrides = 0
     log_prefix = f"[{data.overlay_name}] " * overlay
+
+    logger.debug(f"{log_prefix}Overriding Game Version: {vanilla.minecraft_version}")
     
     # Verify that the correct minecraft version was downloaded
     assert vanilla.releases[mcversion].info.data["id"] == mcversion, \
