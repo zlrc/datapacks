@@ -356,7 +356,7 @@ wheels = [
 ]
 
 [[package]]
-name = "tpotions"
+name = "datapacks"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
