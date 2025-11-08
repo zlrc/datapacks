@@ -1,4 +1,6 @@
 {
+    "output": "../../dist/dev",
+
     "broadcast": "packs/*",
     "extend": "beet.json",
 
