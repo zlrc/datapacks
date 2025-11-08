@@ -1,4 +1,5 @@
 from beet import Context
+from util import get_commit_hash
 
 def beet_default(ctx : Context):
     """Formats pack.mcmeta with the appropriate metadata"""
@@ -15,4 +16,5 @@ def beet_default(ctx : Context):
         ]
         pack.mcmeta.data.update({
             "version": ctx.project_version,
+            "commit": get_commit_hash()
         })

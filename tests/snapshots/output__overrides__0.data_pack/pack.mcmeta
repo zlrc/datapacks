@@ -11,6 +11,7 @@
     ]
   },
   "version": "0.1.0",
+  "commit": "fffffff",
   "overlays": {
     "entries": [
       {
