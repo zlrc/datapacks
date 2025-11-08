@@ -1,7 +1,7 @@
 {
     "id": "boilerplate",
-    "name": "",
-    "description": "",
+    "name": "Untitled",
+    "description": "A data pack",
     "version": "0.1.0",
 
     "extend": "../../beet-common.json",
