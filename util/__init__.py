@@ -1,5 +1,7 @@
 """Helper Functions"""
 import logging
+import subprocess
+import sys
 from beet import Context
 from beet.core.utils import SupportedFormats
 from re import fullmatch
@@ -198,3 +200,10 @@ def get_minecraft_version(
     
     # Otherwise, we can just return a range if the runtime made it this far
     return f"{mc_min}-{mc_max}"
+
+
+def get_commit_hash() -> str:
+    """Returns the short hash of the current git commit"""
+    if "pytest" in sys.modules:
+        return "fffffff"
+    return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode('ascii').strip()
