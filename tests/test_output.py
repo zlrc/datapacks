@@ -1,4 +1,6 @@
 """Test that the example packs output as expected"""
+import json
+from pytest import mark
 from pytest_insta import SnapshotFixture
 from beet import run_beet, DataPack
 
@@ -34,3 +36,17 @@ def test_packtest(snapshot: SnapshotFixture):
         assert snapshot("stripped.data_pack") == ctx.data
     with run_beet(directory=pack_dir, config=f"{pack_dir}/beet-test.json") as ctx:
         assert snapshot("with_tests.data_pack_ext") == ctx.data
+
+
+@mark.parametrize("config_path", ["beet.json", "beet-test.json"], ids=["release", "dev"])
+def test_pipeline(snapshot: SnapshotFixture, config_path: str):
+    """Simulates running the project's full pipeline on an example pack"""
+    with open(config_path, 'r') as config_file:
+        config: dict = json.load(config_file)
+    
+    config["broadcast"] = "examples/boilerplate"
+    config["meta"]["autosave"]["link"] = False
+    config.pop('output', None)
+
+    with run_beet(config, ".") as ctx:
+        assert snapshot("data_pack_ext") == ctx.data

@@ -1,0 +1,19 @@
+{
+  "pack": {
+    "pack_format": 71,
+    "description": [
+      "Untitled",
+      "\n",
+      {
+        "text": "A data pack",
+        "color": "#AAAAAA"
+      }
+    ],
+    "supported_formats": {
+      "min_inclusive": 71,
+      "max_inclusive": 81
+    }
+  },
+  "version": "0.1.0",
+  "commit": "fffffff"
+}
