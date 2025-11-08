@@ -1,3 +1,9 @@
+[build-system]
+requires = ["setuptools"]
+
+[tool.setuptools]
+py-modules = ["plugins", "util"]
+
 [project]
 name = "datapacks"
 version = "0.1.0"
@@ -14,3 +20,6 @@ dev = [
     "pytest>=8.4.1",
     "pytest-insta>=0.3.0",
 ]
+
+[project.entry-points.beet]
+commands = "util.commands"
