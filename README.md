@@ -4,26 +4,45 @@
 
 ## Contributing
 
-### Generating Release Builds
+### Prerequisites
+* [uv](https://docs.astral.sh/uv/)
+* [git](https://git-scm.com/install/)
+* a code editor
+
+### Setup Overview
+
 ```sh
-beet build
+# Clone your fork of the repository and open it from the command line
+git clone ...
+cd datapacks
+
+# Install project dependencies
+uv sync
+
+# Create a Python virtual environment
+uv venv
+
+# Activate the virtual environment (this step is handled automatically by some code editors)
+source .venv/Scripts/activate
 ```
 
-### Generating Test Builds
-
-```sh
-beet -p beet-test.json build
-```
+### Build Commands
+Command                | Description
+---------------------- | -----------
+`beet create PACK_ID`  | Create a new pack named `PACK_ID` under the `packs` directory. Boilerplate included. 
+`beet build`           | Generate release builds for every pack in the repository.
+`beet dev [PACK_ID]`   | Generate a test build for `PACK_ID` (or every pack in the repo if `PACK_ID` is omitted).
+`beet link --data-pack DIRECTORY` | Link builds to a `datapacks` directory.
 
 ### Running Tests
 
-#### packtest (in-game command):
+#### ...in-game (via packtest):
 ```
 /test run *:*
 ```
 
 
-#### packtest (from a server jar):
+#### ...from a server jar (via packtest):
 ```sh
 java -Xmx2G -Dpacktest.auto -jar server.jar nogui
 ```
@@ -31,7 +50,7 @@ java -Xmx2G -Dpacktest.auto -jar server.jar nogui
 (note to self: include `-Dpacktest.auto.annotations` flag when running through github actions)
 
 
-#### pytest:
+#### ...on Python code (via pytest):
 ```sh
 uv run pytest
 ```
