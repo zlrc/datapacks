@@ -48,5 +48,5 @@ def test_pipeline(snapshot: SnapshotFixture, config_path: str):
     config["meta"]["autosave"]["link"] = False
     config.pop('output', None)
 
-    with run_beet(config, ".") as ctx:
+    with run_beet(config, Path.cwd()) as ctx:
         assert snapshot("data_pack_ext") == ctx.data
