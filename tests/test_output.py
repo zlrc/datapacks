@@ -1,12 +1,13 @@
 """Test that the example packs output as expected"""
 import json
+from pathlib import Path
 from pytest import mark
 from pytest_insta import SnapshotFixture
-from beet import run_beet, DataPack, BinaryFile
 
-from pathlib import Path
-from beet.pytest_plugin import FmtDataPack
+from beet import run_beet, DataPack, BinaryFile
 from beet.library.test_utils import ignore_name
+from beet.pytest_plugin import FmtDataPack
+
 from plugins.test import TestFile
 
 
