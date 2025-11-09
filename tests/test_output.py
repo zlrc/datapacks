@@ -2,7 +2,7 @@
 import json
 from pytest import mark
 from pytest_insta import SnapshotFixture
-from beet import run_beet, DataPack
+from beet import run_beet, DataPack, BinaryFile
 
 from pathlib import Path
 from beet.pytest_plugin import FmtDataPack
@@ -16,7 +16,7 @@ class FmtDataPackExt(FmtDataPack):
     
     def load(self, path: Path) -> DataPack:
         data_pack : DataPack = super().load(path)
-        data_pack.load(path, extend_namespace=[TestFile])
+        data_pack.load(path, extend_namespace=[TestFile], extend_extra={"LICENSE.txt": BinaryFile})
         return ignore_name(data_pack)
 
 

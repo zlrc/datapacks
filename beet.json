@@ -2,13 +2,18 @@
     "broadcast": "packs/*",
     "extend": "beet.json",
 
-    "require": [],
+    "require": ["beet.contrib.copy_files"],
 
     "pipeline": [],
 
     "meta": {
         "autosave": {
             "link": false
+        },
+        "copy_files": {
+            "data_pack": {
+                "LICENSE.txt": "../../LICENSE"
+            }
         }
     }
 }
