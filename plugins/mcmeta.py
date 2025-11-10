@@ -14,6 +14,7 @@ def beet_default(ctx : Context):
                 "color": "#AAAAAA"
             }
         ]
+        pack.mcmeta.data = {"id": ctx.project_id} | pack.mcmeta.data # prepends to the top of the file in most cases
         pack.mcmeta.data.update({
             "version": ctx.project_version,
             "commit": get_commit_hash()
