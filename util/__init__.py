@@ -3,10 +3,12 @@ import base64
 import logging
 import subprocess
 import sys
-from beet import Context
+from beet import Context, Pack
 from beet.core.utils import SupportedFormats
 from re import fullmatch
-from typing import Any, Literal, NamedTuple, Optional
+from typing import Any, Literal, NamedTuple, Optional, TypeVar, ValuesView
+
+_Pack = TypeVar('_Pack', bound=Pack)
 
 logger = logging.getLogger(__name__)
 
@@ -208,6 +210,16 @@ def get_commit_hash() -> str:
     if "pytest" in sys.modules:
         return "fffffff"
     return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode('ascii').strip()
+
+
+def get_overlays(pack: _Pack) -> ValuesView[_Pack]:
+    """
+    Returns all the overlays in a pack.  
+    Syntactic sugar for `ctx.data.overlays.values()` and `ctx.assets.overlays.values()`.
+    """
+    if not pack.overlays:
+        return {}.values()
+    return pack.overlays.values()
 
 
 def is_base64(s: str) -> bool:
