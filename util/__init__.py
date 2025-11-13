@@ -1,4 +1,5 @@
 """Helper Functions"""
+import base64
 import logging
 import subprocess
 import sys
@@ -207,3 +208,12 @@ def get_commit_hash() -> str:
     if "pytest" in sys.modules:
         return "fffffff"
     return subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD']).decode('ascii').strip()
+
+
+def is_base64(s: str) -> bool:
+    """Returns whether a string is a base64 encoding"""
+    try:
+        s_bytes = bytes(s, 'ascii')
+        return base64.b64encode(base64.b64decode(s_bytes)) == s_bytes
+    except:
+        return False

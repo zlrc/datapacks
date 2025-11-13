@@ -139,3 +139,14 @@ def test_resource_location():
     assert implicit_wildcard.namespace == "minecraft"
     assert implicit_wildcard.resource_type == "loot_table"
     assert implicit_wildcard.path == "*"
+
+
+def test_is_base64():
+    assert util.is_base64("YQ==")
+    assert util.is_base64("bG9yZW0gaXBzdW0=")
+
+    assert not util.is_base64("YQ")
+    assert not util.is_base64("YQ?==")
+    assert not util.is_base64("==")
+    assert not util.is_base64("lorem ipsum")
+    assert not util.is_base64(5) # type: ignore
