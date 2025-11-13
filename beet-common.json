@@ -1,4 +1,5 @@
 {   
+    "author": "ZiRC",
     "output": "dist",   
     
     "data_pack": {
@@ -7,12 +8,21 @@
 
     "require": [
         "plugins.output",
-        "plugins.override.load_override_files"
+        "plugins.override.load_override_files",
+        "plugins.installation_advancement.patch_root_advancement"
     ],
 
     "pipeline": [
+        "plugins.installation_advancement",
         "plugins.mcmeta"
     ],
 
-    "meta": {}
+    "meta": {
+        "installation_advancement": {
+            "icon": {"id": "minecraft:command_block"},
+            "author_namespace": "thebunny",
+            "author_description": "",
+            "author_skull_owner": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjhiMDljOGI3MmE2YjcwODAwNzMyOTc5MzIyOTc5ODFmZGY5M2UwYTZlZTc0YWNjOTM2YzkyNjVlNTlmYTUxIn19fQ=="
+        }
+    }
 }

@@ -19,5 +19,7 @@
 
     "pipeline": [],
 
-    "meta": {}
+    "meta": {
+        "advancement": {"icon": {"id": "minecraft:test_block"}}
+    }
 }

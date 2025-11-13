@@ -2,7 +2,7 @@
     "id": "tpotions",
     "name": "Teleport Potions",
     "description": "A new way to return home",
-    "version": "0.1.1",
+    "version": "0.1.2",
 
     "extend": "../../beet-common.json",
 
@@ -19,5 +19,15 @@
         "plugins.override"
     ],
 
-    "meta": {}
+    "meta": {
+        "advancement": {
+            "icon": {
+                "id": "minecraft:potion",
+                "components": {
+                    "minecraft:potion_contents": {"custom_color": 65518},
+                    "minecraft:enchantment_glint_override": true
+                }
+            }
+        }
+    }
 }

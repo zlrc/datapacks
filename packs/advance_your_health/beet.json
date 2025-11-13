@@ -2,7 +2,7 @@
     "id": "advance_your_health",
     "name": "Advance Your Health!",
     "description": "Advancement rewards",
-    "version": "0.1.1",
+    "version": "0.1.2",
 
     "extend": "../../beet-common.json",
 
@@ -50,6 +50,7 @@
     ],
 
     "meta": {
+        "advancement": {"icon": {"id": "minecraft:golden_apple"}},
         "minify": true
     }
 }

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "title": "Untitled",
+    "description": "A data pack",
+    "icon": {
+      "id": "minecraft:test_block"
+    },
+    "announce_to_chat": false,
+    "show_toast": false
+  },
+  "parent": "global:thebunny",
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
