@@ -1,7 +1,8 @@
 {
   "id": "override_vanilla",
   "pack": {
-    "pack_format": 71,
+    "min_format": 71,
+    "max_format": 999,
     "description": [
       "Vanilla Overrides Example",
       "\n",
@@ -9,7 +10,8 @@
         "text": "",
         "color": "#AAAAAA"
       }
-    ]
+    ],
+    "pack_format": 71
   },
   "version": "0.1.0",
   "commit": "fffffff",

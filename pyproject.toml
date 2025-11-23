@@ -11,7 +11,7 @@ description = "Data packs by https://github.com/zlrc"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "beet>=0.111.0",
+    "beet>=0.112.0",
     "jsonpath-ng>=1.7.0",
 ]
 

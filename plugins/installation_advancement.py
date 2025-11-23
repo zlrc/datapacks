@@ -15,7 +15,7 @@ import beet.contrib.installation_advancement as ia
 from beet import Advancement, Context
 from beet.core.utils import TextComponent
 
-from util import get_supported_formats_range, is_base64
+from util import PackFormat, get_pack_formats, is_base64
 
 
 def beet_default(ctx: Context):
@@ -52,9 +52,9 @@ def installation_advancement(ctx: Context):
 def patch_root_advancement(ctx: Context):
     """Patch the `global:root` advancement for datapack formats 71 and higher"""
     yield
-    formats = get_supported_formats_range(ctx.data.supported_formats or ctx.data.pack_format)
+    formats = get_pack_formats(ctx.data)
 
-    if formats[0] < (71,0):
+    if formats[0] < PackFormat(71,0):
         return # skip if min_format is less than 71
     
     root = ctx.data.advancements.get("global:root")

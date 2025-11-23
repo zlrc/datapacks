@@ -5,6 +5,8 @@
     "version": "0.1.0",
     "data_pack": {
         "pack_format": 71,
+        "min_format": 71,
+        "max_format": 71,
         "load": ["."]
     },
 

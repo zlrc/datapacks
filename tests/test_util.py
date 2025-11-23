@@ -16,8 +16,13 @@ def id_get_minecraft_version(value):
         # args: as_range, overlay_name
         "config, args, expected",
         [
-            ({}, (), "1.21.6"),
+            ({}, (), "1.21.9"),
             ({"data_pack": {"pack_format": 61}}, (), "1.21.4"),
+            ({"data_pack": {"pack_format": 61, "min_format": 48, "max_format": 81}}, (), "1.21.4"),
+            ({"data_pack": {"supported_formats": {"min_inclusive": 71,"max_inclusive": 81}, "min_format": 48, "max_format": 60}}, (), "1.21.5"),
+            ({"data_pack": {"min_format": 71, "max_format": 81}}, (), "1.21.5"),
+            ({"data_pack": {"min_format": 88, "max_format": 88}}, (), "1.21.9"),
+            ({"data_pack": {"min_format": 88, "max_format": 88}}, (True,), "1.21.9-1.21.10"),
             (c1 := {"data_pack": {"pack_format": 71,"supported_formats": {"min_inclusive": 71,"max_inclusive": 81}}}, (), "1.21.5"),
             (c2 := {"data_pack": {"pack_format": 71,"supported_formats": [71, 81]}}, (), "1.21.5"),
             (c1, (True,), "1.21.5-1.21.8"),

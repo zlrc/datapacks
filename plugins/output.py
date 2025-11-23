@@ -41,12 +41,12 @@ class PackageBuilder:
 
         yield # wait for pipeline...
 
+        self.mcversion = get_minecraft_version(ctx, True)
+        self.out_dir = ctx.output_directory if ctx.output_directory else DEFAULT_OUT_DIR
+
         if ctx.meta.get("minify"):
             ctx.require(minify_json)
             logger.info("Files have been minified")
-        
-        self.mcversion = get_minecraft_version(ctx, True)
-        self.out_dir = ctx.output_directory if ctx.output_directory else DEFAULT_OUT_DIR
 
     def finalize(self, _: Context):
         yield

@@ -1,7 +1,8 @@
 {
   "id": "metadata",
   "pack": {
-    "pack_format": 71,
+    "min_format": 71,
+    "max_format": 71,
     "description": [
       "Metadata Example",
       "\n",
@@ -9,7 +10,8 @@
         "text": "Placeholder description",
         "color": "#AAAAAA"
       }
-    ]
+    ],
+    "pack_format": 71
   },
   "version": "0.1.0",
   "commit": "fffffff"

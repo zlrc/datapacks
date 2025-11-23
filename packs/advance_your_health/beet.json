@@ -2,7 +2,7 @@
     "id": "advance_your_health",
     "name": "Advance Your Health!",
     "description": "Advancement rewards",
-    "version": "0.1.2",
+    "version": "0.1.2.1",
 
     "extend": "../../beet-common.json",
 
@@ -12,6 +12,8 @@
             "min_inclusive": 48,
             "max_inclusive": 81
         },
+        "min_format": [48,0],
+        "max_format": [81,0],
         "load": ["."],
         "overlays": [
             {

@@ -6,7 +6,9 @@
     "directory": "../../",
     
     "data_pack": {
-        "pack_format": 71
+        "pack_format": 71,
+        "min_format": 71,
+        "max_format": 71
     },
 
     "pipeline": ["plugins.mcmeta"]

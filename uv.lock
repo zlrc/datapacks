@@ -13,7 +13,7 @@ wheels = [
 
 [[package]]
 name = "beet"
-version = "0.111.0"
+version = "0.112.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -27,9 +27,9 @@ dependencies = [
     { name = "toml" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a1/02/8e6130126f162f29fd3754fad0512c85f844f6008265441a7cd403783b42/beet-0.111.0.tar.gz", hash = "sha256:1ea51e46825ad3a0cbf836d15b9b373e1227a6c9141720d9cc4a17df51adfd82", size = 92390, upload-time = "2025-06-17T21:19:17.612Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1f/e9/2c890be2f96a4a05fe57b77dcfbf7de05a594ba6b9bd08493b4f31291800/beet-0.112.0.tar.gz", hash = "sha256:9732467adf7f33bc99077f58209dd41bd6e6fa18e13f3ae900f0be5994fcc86f", size = 93119, upload-time = "2025-10-15T22:16:49.766Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2b/89/95c7aadd638211b367067ad112bcf68010fb573e369aa8881a33dd6757f3/beet-0.111.0-py3-none-any.whl", hash = "sha256:50bc2575314b8088209d4240d8a8ead16985adcb30de295e01e5183e9c61ed05", size = 117165, upload-time = "2025-06-17T21:19:16.404Z" },
+    { url = "https://files.pythonhosted.org/packages/24/cd/a08fdd765d848943cd2608aaa86cd5fad6300c4256aac654e144d3f9ea31/beet-0.112.0-py3-none-any.whl", hash = "sha256:3768c0f619ae8df1444067a0b869ea93b38d667dfb6b895e237e081971e94e36", size = 117871, upload-time = "2025-10-15T22:16:48.195Z" },
 ]
 
 [[package]]
