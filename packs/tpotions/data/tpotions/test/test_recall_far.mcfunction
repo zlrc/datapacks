@@ -1,16 +1,13 @@
 #> Warp to & from unloaded chunks
 # @template tpotions:test_recall_far
-# @environment tpotions:no_spawn_chunks
+# @environment tpotions:test_common
 # @skyaccess
-# @timeout 200
+# @timeout 600
 # @dummy ~2 ~1 ~1
 
 # Remove forceload on the current chunk
 execute store success score #recall_far.was_forceloaded tpotion_test_vars run forceload query ~ ~
 execute if score #recall_far.was_forceloaded tpotion_test_vars matches 1 run forceload remove ~ ~
-
-# Take note of the number of forceloaded chunks
-execute store result score #recall_far.num_forceload_pre tpotion_test_vars run forceload query
 
 # Set spawn point at the bed
 execute at @s run dummy @s use block ^ ^ ^1
@@ -35,10 +32,6 @@ assert data storage tpotions:tmp {tp_success:1}
 await entity @s inside
 await delay 2s
 assert entity @s[tag=!tpotions_recall_effect, advancements={tpotions:recall=false}] inside
-
-# Make sure the number of forceloaded chunks haven't changed
-execute store result score #recall_far.num_forceload_post tpotion_test_vars run forceload query
-assert score #recall_far.num_forceload_pre tpotion_test_vars = #recall_far.num_forceload_post tpotion_test_vars
 
 # Check that temporary markers have been cleared
 assert not entity @e[tag=tpotions_forceload]

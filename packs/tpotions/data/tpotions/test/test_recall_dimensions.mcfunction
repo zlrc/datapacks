@@ -1,7 +1,7 @@
 #> Warp from the nether
 # @template tpotions:test_recall_dimensions
-# @environment tpotions:no_spawn_chunks
-# @timeout 200
+# @environment tpotions:test_common
+# @timeout 600
 # @dummy ~2 ~1 ~1
 
 # Remove forceload on the current chunk

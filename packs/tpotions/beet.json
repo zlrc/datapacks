@@ -2,18 +2,13 @@
     "id": "tpotions",
     "name": "Teleport Potions",
     "description": "A new way to return home",
-    "version": "0.1.2.1",
+    "version": "0.2.0",
 
     "extend": "../../beet-common.json",
 
     "data_pack": {
-        "pack_format": 71,
-        "supported_formats": {
-            "min_inclusive": 71,
-            "max_inclusive": 81
-        },
-        "min_format": [71,0],
-        "max_format": [81,0],
+        "min_format": [88,0],
+        "max_format": [88,0],
         "load": ["."]
     },
 

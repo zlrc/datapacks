@@ -18,7 +18,7 @@ scoreboard players add #math_result tpotion_vars 1
 execute store result storage tpotions:tmp target.y int 1 run scoreboard players get #math_result tpotion_vars
 
 # Store angle (rotated 180 degrees, as if they woke up from their bed)
-execute store result score #math_result tpotion_vars run data get entity @s respawn.angle
+execute store result score #math_result tpotion_vars run data get entity @s respawn.yaw
 scoreboard players add #math_result tpotion_vars 180
 execute store result storage tpotions:tmp target.angle float 1 run scoreboard players get #math_result tpotion_vars
 

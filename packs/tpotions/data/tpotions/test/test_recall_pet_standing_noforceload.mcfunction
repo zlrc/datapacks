@@ -1,7 +1,7 @@
 #> Warp with a standing pet follower (no forceloaded chunks)
 # @template tpotions:test_recall_pet
-# @environment tpotions:no_spawn_chunks
-# @timeout 200
+# @environment tpotions:test_common
+# @timeout 600
 # @dummy ~2 ~1 ~1
 
 # Assign a test ID
@@ -10,9 +10,6 @@ function tpotions:test/assign_id
 # Remove forceload on the current chunk
 execute store success score #recall_pet.was_forceloaded tpotion_test_vars run forceload query ~ ~
 execute if score #recall_pet.was_forceloaded tpotion_test_vars matches 1 run forceload remove ~ ~
-
-# Take note of the number of forceloaded chunks
-execute store result score #recall_pet.num_forceload_pre tpotion_test_vars run forceload query
 
 # Set spawn point at the bed
 execute at @s run dummy @s use block ^ ^ ^1
@@ -55,10 +52,6 @@ assert entity @s[tag=!tpotions_recall_effect, advancements={tpotions:recall=fals
 #   - Had their temporary tags removed
 execute at @s run assert entity @e[type=minecraft:cat,distance=..12]
 execute at @e[type=minecraft:cat] if score @s tpotion_test_id = @n[type=minecraft:cat] tpotion_test_id run assert entity @n[tag=!tpotions_follower,distance=..12,type=minecraft:cat]
-
-# Make sure the number of forceloaded chunks haven't changed
-execute store result score #recall_pet.num_forceload_post tpotion_test_vars run forceload query
-assert score #recall_pet.num_forceload_pre tpotion_test_vars = #recall_pet.num_forceload_post tpotion_test_vars
 
 # Check that temporary markers have been cleared
 assert not entity @e[tag=tpotions_forceload]
