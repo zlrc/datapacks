@@ -1,5 +1,6 @@
 {
     "env": {
+        "gameVersion": "1.21.9",
         "exclude": [
             "packs/advance_your_health/data/**",
             "packs/advance_your_health/overlay_57/**",
